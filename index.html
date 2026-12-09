@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>環境整備点検</title>
+<!-- ホーム画面のアイコン（iPhone） -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="環境整備点検">
+<!-- タブのアイコン・Android -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2EA05A">
+<script>
+  // ↓ 環境整備点検アプリのURL（最後が /exec）
+  var APP_URL = 'https://script.google.com/a/macros/narateion.co.jp/s/AKfycby19Om1gmSqM42efnnpBWh9LVQ91zKesNgQxRT1gS0fKziXR7NOkPYzhMh4CYMhMgr7Qw/exec';
+  // 一度「アプリを開く」を押した端末は、次からこのページを出さずにすぐアプリへ
+  // （このページをもう一度見たいときは、URLの最後に ?setup を付けて開く）
+  // ?add   … アプリの「ホーム画面に置く」から来たとき：今回はこのページを出したまま（ホーム画面に追加できるように）
+  // ?setup … もう一度このページを見たいとき：自動で開く設定を消す
+  // どちらも、URLから ? 以降を消しておく（ホーム画面にはきれいなURLで追加されるように）
+  try {
+    var q = location.search;
+    // チャットワークの通知のリンク（?kaizenId= など）：そのままアプリの該当の画面へ
+    if (/[?&](kaizenId|doukouId|shitekiId|skMissing)=/.test(q)) { location.replace(APP_URL + q); }
+    // パソコンはホーム画面に置かないので、いつもすぐアプリへ
+    else if (q.indexOf('add') < 0 && q.indexOf('setup') < 0 && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))) { location.replace(APP_URL); }
+    if (q.indexOf('setup') >= 0) localStorage.removeItem('autoOpen');
+    if (q.indexOf('add') < 0 && q.indexOf('setup') < 0 && localStorage.getItem('autoOpen') === '1') location.replace(APP_URL);
+    if (q) history.replaceState(null, '', location.pathname);
+  } catch (e) {}
+  function openApp() {
+    try { localStorage.setItem('autoOpen', '1'); } catch (e) {}
+    location.href = APP_URL;
+  }
+</script>
+<style>
+  :root { --green:#2EA05A; --brown:#6E4524; --bg:#F2FAEF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; background:var(--bg); color:#2b2b2b; }
+  main { max-width:480px; margin:0 auto; padding:40px 20px 32px; text-align:center; }
+  .icon { width:120px; height:120px; border-radius:28px; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+  h1 { font-size:1.5rem; margin:16px 0 4px; color:var(--brown); }
+  .sub { color:#6b6b6b; font-size:.9rem; margin:0 0 24px; }
+  .open { display:block; width:100%; padding:16px; font-size:1.15rem; font-weight:bold; color:#fff; background:var(--green); border:none; border-radius:14px; cursor:pointer; }
+  .how { text-align:left; background:#fff; border-radius:14px; padding:16px 18px; margin-top:24px; font-size:.92rem; line-height:1.7; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .how h2 { font-size:1rem; margin:0 0 6px; color:var(--brown); }
+  .how ol { margin:0; padding-left:1.3em; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-512.png" alt="環境整備点検のアイコン（テン）">
+  <h1>環境整備点検</h1>
+  <p class="sub">点検・改善・同行報告・指摘事項</p>
+  <button class="open" onclick="openApp()">アプリを開く</button>
+
+  <div class="how">
+    <h2>ホーム画面にアイコンを置く（はじめに1回）</h2>
+    <ol>
+      <li><b>iPhone</b>：このページをSafariで開き、下の「共有」ボタン →「ホーム画面に追加」→「追加」</li>
+      <li><b>Android</b>：Chromeの右上「︙」→「ホーム画面に追加」</li>
+      <li>追加したら「アプリを開く」を押します。次からはアイコンを押すと、すぐアプリが開きます</li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>
